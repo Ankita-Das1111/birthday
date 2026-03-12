@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* button */
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4081;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+}
+
+/* sections */
+
+.hidden{
+display:none;
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:26px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-100vh)}
+}
+
+/* balloons */
+
+
+.balloon{
+position:absolute;
+width:40px;
+height:50px;
+border-radius:50%;
+bottom:-60px;
+animation:rise 8s linear infinite;
+}
+
+/* balloon string */
+
+.balloon div{
+position:absolute;
+width:2px;
+height:40px;
+background:white;
+top:50px;
+left:50%;
+}
+
+/* balloon animation */
+
+@keyframes rise{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+
+.typing{
+font-family:'Pacifico',cursive;
+font-size:42px;
+color:white;
+white-space:nowrap;
+overflow:hidden;
+border-right:3px solid white;
+width:0;
+animation:typing 4s steps(30,end) forwards, blink 0.7s infinite;
+margin-bottom:30px;
+}
+
+/* typing effect */
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+/* cursor blink */
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+/* cake */
+
+.cake{
+width:180px;
+height:100px;
+background:linear-gradient(#ff6fd8,#c471ed);
+border-radius:12px;
+position:relative;
+margin:40px auto 0 auto;   /* moves cake down */
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* cream top */
+
+.cake:before{
+content:"";
+position:absolute;
+width:180px;
+height:25px;
+background:linear-gradient(#fff,#ffe6ff);
+top:-25px;
+left:0;            /* centers cream */
+border-radius:15px 15px 0 0;
+}
+
+/* cream drip */
+
+.cake:after{
+content:"";
+position:absolute;
+width:180px;
+height:20px;
+background:#fff;
+top:-5px;
+left:0;            /* centers drip */
+border-radius:0 0 15px 15px;
+}
+/* candles */
+
+.candle{
+width:10px;
+height:35px;
+background:white;
+position:absolute;
+top:-35px;
+border-radius:3px;
+}
+
+.c1{left:35px}
+.c2{left:80px}
+.c3{left:125px}
+
+/* flame */
+
+.flame{
+width:10px;
+height:10px;
+background:yellow;
+border-radius:50%;
+position:absolute;
+top:-10px;
+left:0;
+box-shadow:0 0 15px orange;
+animation:flicker 0.8s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:scale(1)}
+to{transform:scale(1.4)}
+}
+
+
+/* gallery */
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,120px);
+gap:100px;
+margin-top:20px;
+}
+
+.gallery img{
+width:200px;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+/* preview */
+
+.preview{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.preview img{
+width:300px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* confetti */
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+top:-10px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0)}
+100%{transform:translateY(110vh)}
+}
+
+/* letter */
+
+.letter{
+background:white;
+color:#333;
+padding:25px;
+border-radius:15px;
+width:260px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- music -->
+
+<audio autoplay loop>
+<source src="https://youtu.be/7qf2H4O0LcE?si=bzgtpI1B0l2KT3pj" type="audio/mpeg">
+</audio>
+
+<!-- intro -->
+
+<div id="intro">
+<h1>❤️ A Special Surprise ❤️</h1>
+<p>For Someone Very Special</p>
+<button onclick="showCake()">Open</button>
+</div>
+
+<!-- cake -->
+
+<div id="cakeScene" class="hidden">
+
+<h1 class="typing">Happy Birthday My Love 🎂</h1>
+
+<div class="cake">
+
+<div class="candle c1"><div class="flame"></div></div>
+<div class="candle c2"><div class="flame"></div></div>
+<div class="candle c3"><div class="flame"></div></div>
+
+</div>
+
+<button onclick="showPhotos()">See Memories</button>
+
+</div>
+
+<!-- photos -->
+
+<div id="photos" class="hidden">
+
+<h2>Our Beautiful Memories 📸</h2>
+
+<div class="gallery">
+
+<img src="https://images.pexels.com/photos/1445903/pexels-photo-1445903.jpeg">
+<img src="https://images.pexels.com/photos/8903961/pexels-photo-8903961.jpeg">
+<img src="https://images.pexels.com/photos/888899/pexels-photo-888899.jpeg">
+<img src="https://images.pexels.com/photos/1024984/pexels-photo-1024984.jpeg">
+
+</div>
+
+<button onclick="showLetter()">Next</button>
+
+</div>
+
+<!-- letter -->
+
+<div id="letter" class="letter hidden">
+
+<h3>💌 My Love Mahi Putt 💌 </h3>
+
+<p>
+Happy Birthday to the most special
+person in my life ❤️  
+You make every moment beautiful
+and every day brighter.  
+I am lucky to have you.❤️
+Thank you for coming into my life.
+And sorry for making the mistakes I have done.
+Love you baby so so so much ❤️❤️❤️❤️
+Umaahumahh Umaahumahh 
+</p>
+
+</div>
+
+<script>
+
+/* scenes */
+
+function showCake(){
+
+intro.style.display="none"
+cakeScene.classList.remove("hidden")
+
+createConfetti()
+createHearts()
+createBalloons()
+
+}
+
+function showPhotos(){
+
+cakeScene.style.display="none"
+photos.classList.remove("hidden")
+
+}
+
+
+
+
+function showLetter(){
+
+photos.style.display="none"
+letter.classList.remove("hidden")
+
+}
+
+/* confetti */
+
+function createConfetti(){
+
+for(let i=0;i<80;i++){
+
+let c=document.createElement("div")
+
+c.className="confetti"
+
+c.style.left=Math.random()*100+"vw"
+c.style.background="hsl("+Math.random()*360+"deg,80%,60%)"
+
+document.body.appendChild(c)
+
+}
+
+}
+
+/* hearts */
+
+function createHearts(){
+
+setInterval(()=>{
+for(let i=0;i<=3;i++){
+
+let h=document.createElement("div")
+
+h.className="heart"
+h.innerHTML="❤️"
+
+h.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),6000)
+}
+
+},500)
+
+}
+
+/* balloons */
+
+function createBalloons(){
+
+for(let i=0;i<10;i++){
+
+let b=document.createElement("div")
+b.className="balloon"
+
+b.style.left=Math.random()*100+"vw"
+b.style.background="hsl("+Math.random()*360+"deg,80%,60%)"
+
+/* create string */
+
+let string=document.createElement("div")
+
+string.style.width="2px"
+string.style.height="40px"
+string.style.background="white"
+string.style.position="absolute"
+string.style.top="50px"
+string.style.left="50%"
+
+b.appendChild(string)
+
+document.body.appendChild(b)
+
+}
+
+}
+
+
+
+
+
+</script>
+
+</body>
+</html>
